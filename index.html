@@ -126,6 +126,12 @@
     text-align: center; color: var(--text-faint); font-size: 13px;
   }
   footer a { color: var(--text-dim); }
+  .coffee { margin-top: 10px; font-size: 12px; }
+  .coffee-copy {
+    background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
+    font: inherit; text-decoration: underline dotted; text-underline-offset: 3px;
+  }
+  .coffee-copy:hover { color: var(--amber); }
 
   @media (max-width: 640px) {
     main { padding-top: 36px; }
@@ -418,9 +424,22 @@
 
 <footer>
   <p>Developed by <a href="https://github.com/yaleedhaque">Md. Yaleed Haque</a> · <a href="https://yaleedhaque.github.io">yaleedhaque.github.io</a></p>
+  <p class="coffee">Ads: 0 · Trackers: 0 · Cha: ∞ —
+    <button type="button" class="coffee-copy" data-number="+8801730934983"
+            aria-label="Copy donation number 01730934983">buy the dev a coffee ☕ 01730934983</button>
+    <span>bKash · Nagad · Rocket</span>
+  </p>
 </footer>
 
 <script>
+  document.querySelectorAll('.coffee-copy').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.number); } catch {}
+      const old = b.textContent;
+      b.textContent = 'copied — thanks! ☕';
+      setTimeout(() => (b.textContent = old), 1500);
+    }));
+
   const tabs = document.querySelectorAll('.tab');
   const cards = document.querySelectorAll('.card');
   tabs.forEach(tab => {
