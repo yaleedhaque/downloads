@@ -20,8 +20,12 @@
 * Wake the screen and wait for it to become interactive before opening the notification shade to
   click Answer; retry shade expansion and limit answer lookup to the call app and SystemUI
 * Recognize localized answer titles and Meet's "Video" action only on call-like notifications
-* Remove the leftover modem uplink greeting code and vendor audio overlay from the module zip; the
-  cellular greeting continues to use the loudspeaker route
+* Answer cellular calls with the greeting in the call uplink through the modem's in-call music
+  output; the caller hears it on the earpiece and the phone speaker stays quiet
+* Ship the Qualcomm audio overlay (`mixer_paths_tavil.xml` and `audio_platform_info.xml`) in the
+  module zip to route the AFE proxy playback into the in-call music mixer
+* Normalize the uplink greeting to the same peak level as the loudspeaker and internet greetings
+* Fall back to the loudspeaker greeting when the telephony TX device is unavailable
 * Write per-call `.log.txt` sidecars only when debug mode is enabled
 * Point documentation, update metadata and the filename template help link at the public download
   page; remove the stale BCR release workflow and tracked update files
