@@ -2,6 +2,11 @@
 
 ## 0.3
 
+* Enable the Qualcomm HAL's in-call music feature at boot so the cellular greeting opens the
+  proper `incall_music_uplink` usecase instead of the AFE proxy playback. The AFE proxy route
+  leaked the greeting into the phone's earpiece and the call recording
+* Mute the voice receive device while the cellular greeting plays. The phone stays silent and
+  the recording's downlink is clean, while the caller still hears the greeting on the uplink
 * Start the internet-call greeting on the first call capture instead of waiting for a later capture switch, and keep retrying while the call connects
 * Keep the injector alive through short capture gaps; a momentary inactive check no longer ends the call or releases the mix
 * Fill the injector's idle output with quiet non-zero dither instead of digital silence. WhatsApp no longer detects an all-zero microphone stream and restarts its audio engine
@@ -21,15 +26,19 @@
   click Answer; retry shade expansion and limit answer lookup to the call app and SystemUI
 * Recognize localized answer titles and Meet's "Video" action only on call-like notifications
 * Answer cellular calls with the greeting in the call uplink through the modem's in-call music
-  output; the caller hears it on the earpiece and the phone speaker stays quiet
+  output; only the caller hears it and the phone's earpiece and speaker stay quiet
 * Ship the Qualcomm audio overlay (`mixer_paths_tavil.xml` and `audio_platform_info.xml`) in the
   module zip to route the AFE proxy playback into the in-call music mixer
+* Disconnect the local sidetone mixers while the cellular greeting plays; the greeting reaches only
+  the caller and is not copied into the phone's earpiece or headphones
+* Mute the phone's microphone through the HAL's transmit device mute while the cellular greeting
+  plays; the caller does not hear an echo and the injected greeting still reaches them
 * Normalize the uplink greeting to the same peak level as the loudspeaker and internet greetings
 * Fall back to the loudspeaker greeting when the telephony TX device is unavailable
 * Write per-call `.log.txt` sidecars only when debug mode is enabled
 * Point documentation, update metadata and the filename template help link at the public download
   page; remove the stale BCR release workflow and tracked update files
-* Add a fallback version so source tarballs without `.git` build as version 0.3
+* Add a fallback version so source tarballs without `.git` build as the release version
 * Add unit tests for recording folders, the aligned PCM sample queue and answer title matching
 
 ## 0.2

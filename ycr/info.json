@@ -1,6 +1,6 @@
 {
-    "zipUrl": "https://github.com/yaleedhaque/downloads/releases/download/ycr-v0.3.r2/YCR-0.3.r2-release.zip",
+    "zipUrl": "https://github.com/yaleedhaque/downloads/releases/download/ycr-v0.3.r4/YCR-0.3.r4-release.zip",
     "changelog": "https://raw.githubusercontent.com/yaleedhaque/downloads/main/ycr/changelog.txt",
-    "version": "0.3.r2",
-    "versionCode": 770
+    "version": "0.3.r4",
+    "versionCode": 772
 }
