@@ -56,6 +56,14 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
   <h2>What it is</h2>
   <div class="card"><p>YCR is a fork of Basic Call Recorder (BCR) v1.77 by Andrew Gunnerson. The completed app runs as a privileged system app installed by a Magisk or KernelSU module and has no network permission, ads or trackers.</p><p>Cellular calls record through the call audio stream and sound clear. Internet calls record two channels: the caller from an audio-policy mix and the microphone from a pinned capture. A machine-answered call plays the greeting into the call, saves the call under <code>Voicemail/</code>, mixes the greeting into the saved audio and posts one <strong>New voicemail</strong> alert. Calls answered by hand stay silent.</p></div>
 
+  <h2>Requirements</h2>
+  <div class="card"><ul class="features">
+    <li>Android 9 or newer</li>
+    <li>Root with Magisk or KernelSU, which installs YCR as a privileged system app</li>
+    <li>Free space in the output folder for recordings</li>
+    <li>A greeting audio or video file for the answering machine (optional)</li>
+  </ul><p>Without root YCR cannot record calls. Cellular call recording works on rooted Android 9+ phones; the cellular greeting route depends on the phone's audio firmware and is verified on a Poco X3 Pro running LineageOS 22.2. Run <strong>Test the greeting</strong> on your device before relying on it. Full settings and troubleshooting are in the <a href="https://github.com/yaleedhaque/YCR#readme">GitHub README</a>.</p></div>
+
   <h2>Features</h2>
   <div class="card"><ul class="features">
     <li>Records incoming and outgoing cellular calls in M4A/AAC at 48 kHz, 128 kbps per channel by default</li>
@@ -84,6 +92,14 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
     <li>Pick an output directory under <strong>Output directory</strong>, turn on <strong>Call recording</strong>, and turn on <strong>Record internet calls</strong>.</li>
     <li>For the answering machine, open <strong>Answering machine</strong>, pick a greeting, set the ring delay, turn it on, and grant notification access. YCR enables its own answer accessibility service when the listener connects.</li>
   </ol></div>
+
+  <h2 id="use">Use</h2>
+  <div class="card"><ul class="features">
+    <li>Calls answered by hand record automatically: cellular calls under <code>Phone/Calls/</code>, internet calls under each app's <code>Calls/</code> folder in your output directory.</li>
+    <li>Machine-answered calls save under <code>Phone/Voicemail/</code> for cellular calls or the app's <code>Voicemail/</code> folder for internet calls. Each file starts with your greeting followed by the caller's message.</li>
+    <li>Machine-answered calls post a <strong>New voicemail</strong> notification with Open, Share and Delete actions. Calls answered by hand stay silent.</li>
+  </ul></div>
+
   <h2>Answering machine</h2>
   <div class="card"><p>For cellular calls, YCR answers the call and plays the greeting into the modem's in-call music uplink. The module enables the Qualcomm HAL's in-call music feature at boot and installs the vendor audio overlay for the Poco X3 Pro. While the greeting plays, the HAL mutes the microphone and YCR mutes the voice receive device, so the earpiece, speaker and recording stay quiet and the caller hears the greeting with no echo. If the telephony TX device is not available, YCR falls back to the loudspeaker route. The saved voicemail has the greeting and message.</p><p>For internet calls, YCR clicks the app's Answer action after the ring delay and plays the normalized greeting into a recorder audio mix. The injector track runs with very quiet non-zero dither between greetings. WhatsApp no longer sees an all-zero microphone stream and restarts its audio engine. A machine-answered voicemail recording has the greeting mixed into the caller channel at the start. Calls answered by hand record silently and never post a voicemail alert.</p></div>
 
